@@ -1,0 +1,40 @@
+# PANDAS VE VERİ ANALİZİ ÇALIŞMA SORULARI
+
+Aşağıda iki farklı veri seti için hazırlanmış, başlangıçtan ileri seviyeye giden Pandas alıştırma soruları bulunmaktadır.
+
+---
+
+## BÖLÜM 1: İNSAN KAYNAKLARI (HR) VERİ SETİ
+**Dosya Adı:** `HR_Data.csv`
+**Kolonlar:** `Employee_ID`, `Full_Name`, `Department`, `Job_Title`, `Hire_Date`, `Location`, `Performance_Rating`, `Experience_Years`, `Status`, `Work_Mode`, `Salary_INR`
+
+### Hazırlık
+0.  Veri setini oku ve genel yapısını (`info`, `head`) incele.
+
+### Seviye 1: Temel Temizlik ve Filtreleme
+1.  **Gereksiz Kolon Silme:** `Unnamed: 0` adında gereksiz bir indeks kolonu varsa sil.
+2.  **Tarih Formatı:** `Hire_Date` kolonunu `datetime` formatına çevir.
+3.  **Filtreleme:** Sadece "IT" departmanında çalışanları filtrele.
+4.  **Çoklu Koşul:** "Marketing" departmanında çalışan **VE** "Remote" (Uzaktan) çalışanları listele.
+5.  **Sıralama:** Tüm çalışanları `Experience_Years` (Tecrübe Yılı) sütununa göre çoktan aza doğru sırala.
+
+### Seviye 2: Gruplama (Groupby)
+6.  **Ortalama Maaş:** Her departmanın ortalama maaşını (`Salary_INR`) hesapla.
+7.  **Çalışan Sayısı:** Her departmanda kaç çalışan olduğunu bul.
+8.  **Maksimum Performans:** Her departmandaki en yüksek performans puanını listele.
+9.  **Statü Analizi:** Çalışanların durumuna (`Status`) göre ortalama tecrübe yıllarını karşılaştır.
+
+### Seviye 3: Metin İşleme (String Manipulation)
+10. **Ülke Çıkarma:** `Location` sütunu "Şehir, Ülke" formatındadır. Buradan sadece Ülke bilgisini çekip yeni bir `Country` kolonu oluştur.
+11. **Soyadı Çıkarma:** `Full_Name` sütunundan kişilerin sadece soyadını çekip yeni bir kolona ata.
+12. **Unvan Filtresi:** `Job_Title` içerisinde "Manager" kelimesi geçen çalışanları filtrele.
+
+### Seviye 4: Zaman Serisi
+13. **Yıl Çıkarma:** `Hire_Date` sütunundan işe giriş yılını çekip `Hire_Year` kolonunu oluştur.
+14. **İşe Alım Trendi:** Hangi yıl kaç personelin işe alındığını hesapla.
+15. **Mevsimsellik:** İşe alımların en çok hangi ayda yapıldığını bul.
+
+### Seviye 5: İleri Seviye Analiz
+16. **Turnover Analizi:** "Resigned" (İstifa) edenlerin ortalama performans puanı ile "Active" olanların puanını karşılaştır.
+17. **Maaş Kategorizasyonu:** Maaşları "Düşük", "Orta", "Yüksek" olarak kategorize eden yeni bir kolon oluştur (Örn: 500k altı, 500k-1M arası, 1M üstü).
+18. **Pivot Table:** Satırlarda `Department`, sütunlarda `Work_Mode` olacak şekilde, değerlerin ortalama `Performance_Rating` olduğu bir özet tablo oluştur.

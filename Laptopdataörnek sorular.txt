@@ -1,0 +1,29 @@
+## BÖLÜM 2: LAPTOP FİYAT VERİ SETİ
+**Dosya Adı:** `laptop_price.csv`
+**Kolonlar:** `Company`, `Product`, `TypeName`, `Inches`, `ScreenResolution`, `Cpu`, `Ram`, `Memory`, `Gpu`, `OpSys`, `Weight`, `Price_euros`
+
+### Seviye 1: Veri Temizliği (Data Cleaning)
+1.  **RAM Dönüşümü:** `Ram` sütunundaki "GB" yazısını kaldır ve sütunu tam sayıya (integer) çevir.
+2.  **Ağırlık Dönüşümü:** `Weight` sütunundaki "kg" yazısını kaldır ve sütunu ondalıklı sayıya (float) çevir.
+3.  **Para Birimi:** `Price_euros` sütununu güncel kurla (örn: 50) çarpıp `Price_TL` adında yeni bir sütun oluştur.
+
+### Seviye 2: Keşifsel Analiz
+4.  **Marka Fiyatları:** Hangi markanın (`Company`) ortalama laptop fiyatı en yüksektir? Sıralayarak göster.
+5.  **Kategori Sayıları:** Veri setinde kaç tane "Gaming", kaç tane "Ultrabook" olduğunu bul.
+6.  **Korelasyon:** RAM miktarı arttıkça ortalama fiyatın nasıl değiştiğini `groupby` ile göster.
+
+### Seviye 3: Metin Madenciliği (Feature Engineering)
+7.  **Dokunmatik Ekran:** `ScreenResolution` sütununda "Touchscreen" geçenler için `Touchscreen` adında (1 veya 0 değerini alan) yeni bir sütun oluştur.
+8.  **IPS Panel:** `ScreenResolution` içinde "IPS" geçenleri tespit edip `IPS` adında yeni bir sütuna (1/0) kaydet.
+9.  **İşlemci Hızı:** `Cpu` sütununun en sonundaki hız bilgisini (Örn: "2.3GHz") çekip `Cpu_Speed` sütununu oluştur.
+
+### Seviye 4: İleri Metin İşlemleri (Regex/Split)
+10. **Çözünürlük:** `ScreenResolution` sütunundan sadece piksel değerlerini (örn: "1920x1080") ayıklayıp `Resolution` sütununa ata.
+11. **SSD Analizi:** `Memory` sütununda "SSD" ifadesi geçen laptopları filtrele ve bunların ortalama fiyatını bul.
+
+### Seviye 5: İş Mantığı (Business Logic)
+12. **OS Sadeleştirme:** `OpSys` sütununu şu kurallara göre gruplayıp `OS_Category` adında yeni bir sütun yap:
+    * İçinde "Windows" geçenler -> "Windows"
+    * İçinde "Mac" geçenler -> "Mac"
+    * Geri kalanlar -> "Others"
+    * Son olarak bu 3 grubun ortalama fiyatlarını karşılaştır.
